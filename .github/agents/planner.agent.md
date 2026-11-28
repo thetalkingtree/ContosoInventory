@@ -1,14 +1,14 @@
 ---
 description: Analyzes feature requirements and generates implementation plans without writing code
-tools: ['search', 'read', 'fetch']
+tools: [read, search, agent, web]
 handoffs:
-- label: Start Implementation
-agent: implementer
-prompt: "Implement the plan outlined above. Follow the project's custom instructions for coding standards. Create all necessary files including models, DTOs, services, interfaces, and controllers."
-send: false
-- label: Write Tests First
-agent: implementer
-prompt: "Before implementing the feature, write unit tests based on the plan outlined above. Use xUnit and Moq following the project's testing conventions. Create test classes that cover the service methods and controller actions described in the plan. Do not implement the production code yet—only the tests."
+  - label: Start Implementation
+    agent: implementer
+    prompt: "Implement the plan outlined above. Follow the project's custom instructions for coding standards. Create all necessary files including models, DTOs, services, interfaces, and controllers."
+    send: false
+  - label: Write Tests First
+    agent: implementer
+    prompt: "Before implementing the feature, write unit tests based on the plan outlined above. Use xUnit and Moq following the project's testing conventions. Create test classes that cover the service methods and controller actions described in the plan. Do not implement the production code yet—only the tests."
 send: false
 ---
  # Planner

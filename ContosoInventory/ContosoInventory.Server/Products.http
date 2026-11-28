@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:5240
+
+### Sign in as the seeded Admin (the REST Client cookie jar retains the auth cookie)
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "mateo@contoso.com",
+  "password": "Password123!"
+}
+
+### Create a product
+# @name createProduct
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "USB-C Dock",
+  "sku": "HTTP-EXAMPLE-001",
+  "description": "Multi-port USB-C docking station",
+  "price": 149.99,
+  "stockQuantity": 10,
+  "categoryId": 1
+}
+
+### List all products
+GET {{baseUrl}}/api/products
+
+### List products in category 1
+GET {{baseUrl}}/api/products?categoryId=1
+
+### Get the created product
+GET {{baseUrl}}/api/products/{{createProduct.response.body.$.id}}
+
+### Update the created product
+PUT {{baseUrl}}/api/products/{{createProduct.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "USB-C Dock",
+  "sku": "HTTP-EXAMPLE-001",
+  "description": "Updated multi-port USB-C docking station",
+  "price": 139.99,
+  "stockQuantity": 10,
+  "categoryId": 1
+}
+
+### Restock the created product
+POST {{baseUrl}}/api/products/{{createProduct.response.body.$.id}}/restock
+Content-Type: application/json
+
+{
+  "quantityToAdd": 5
+}
+
+### Invalid restock quantity (expected 400)
+POST {{baseUrl}}/api/products/{{createProduct.response.body.$.id}}/restock
+Content-Type: application/json
+
+{
+  "quantityToAdd": 0
+}
+
+### Get a product that does not exist (expected 404)
+GET {{baseUrl}}/api/products/2147483647
+
+### Delete the created product
+DELETE {{baseUrl}}/api/products/{{createProduct.response.body.$.id}}
